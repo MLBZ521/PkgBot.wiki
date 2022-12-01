@@ -1,5 +1,3 @@
-## "_Basic_" How to Setup
-
 Below will be the basics to get PkgBot setup and working.  Everything could easily be customized further if desired.
 
 1. Install the prerequisites:
@@ -74,14 +72,15 @@ Below will be the basics to get PkgBot setup and working.  Everything could easi
       * Some other settings files can be found in:  `[...]/PkgBot/settings/`
     * Celery:  `[...]/PkgBot/settings/celery.py`
     * RabbitMQ:  (This is just a minimum example of the possible configurations; the RabbitMQ server must be running to execute these commands)
-      * Create a user:
-        * `rabbitmqctl add_user "<username>"`
-      * Set permissions for created user:
-        * `rabbitmqctl set_permissions "<username>" ".*" ".*" ".*"`
-      * Delete the default guest user:
-        * `rabbitmqctl delete_user "guest"`
-      * Optionally, set the desired [level of access](https://www.rabbitmq.com/management.html#permissions) for the user:
-        * `rabbitmqctl set_user_tags <username> <access_level_tag>`
+      * [Setup](https://www.rabbitmq.com/access-control.html) a user for PkgBot services to use
+        * [Create a user](https://www.rabbitmq.com/access-control.html#user-management)
+          * `rabbitmqctl add_user "<username>"`
+        * Set permissions for created user:
+          * `rabbitmqctl set_permissions "<username>" ".*" ".*" ".*"`
+        * Delete the default guest user:
+          * `rabbitmqctl delete_user "guest"`
+        * Optionally, set the desired [level of access](https://www.rabbitmq.com/management.html#permissions) for the user:
+          * `rabbitmqctl set_user_tags <username> <access_level_tag>`
     * Ngnix
       * Run the following command to locate the ngnix configuration file path and open it:
         * `nginx -t`
