@@ -28,19 +28,35 @@ Below will be the basics to get PkgBot setup and working.  Everything could easi
     * Features/Functionality required
         * Incoming Webhooks
             * Create a webhook to post to the desired channel
-        * Interactive Components
-            * Set a `Request URL` that the Bot will send messages too and your server will receive on
+        * Interactivity & Shortcuts
+            * Set a `Request URL` under **Interactivity** that the Bot will send messages too and your server will receive on
                 * e.g.  `https://pkgbot.my.server.org/slackbot/receive`
                 * or, if using ngrok:  `https://84c5df439d74.ngrok.io/slackbot/receive` (see below)
+            * Create a Shortcut; e.g.
+                * Where should this shortcut appear?  `On Messages`
+                * Name:  `Promote Pkg`
+                * Short Description:  `Promote a pkg to a Policy`
+                * Callback ID:  `promote_pkg`
+            * Set a `Options Load URL` under **Select Menus**
+                * Use the same URL used in the a `Request URL` under **Interactivity**
+        * Slash Commands
+            * Create a Slash command; e.g.
+                * Command:  `/pkgbot`
+                * Request URL:  `https://pkgbot.my.server.org/slackbot/slashcmd`
+                * Short Description:  `Ask PkgBot to run AutoPkg`
+                * Usage Hint:  `help|<verb> [<args> <options>]`
         * Bots
         * OAuth & Permissions
             * Scopes
                 * Bot Token Scopes
+                    * channels:history (upcoming version will need)
                     * chat:write
+                    * commands
                     * files:write
+                    * incoming-webhook
                     * reactions:read
                     * reactions:write
-                    * incoming-webhook
+                    * users:read (upcoming version will need)
     * Tokens/Secrets/Keys required:
         * Bot User OAuth Token
         * Signing Secret
@@ -87,8 +103,10 @@ Below will be the basics to get PkgBot setup and working.  Everything could easi
         * Update the config file with the contents in `PkgBot/examples/settings/nginx.conf`
 
 8. Start the required services:
-    * PkgBot:  `pkgbot.py`
-    * Celery:  `cd /Library/AutoPkg && /usr/local/autopkg/python -m celery -A pkgbot.tasks.task.celery worker --loglevel=info`
+    * Change directory:  `cd /Library/AutoPkg/PkgBot`
+    * PkgBot:  `PkgBot.py`
+    * Celery:  `/usr/local/autopkg/python -m celery -A PkgBot.celery worker --loglevel=info`
+    * Celery Beat:  `/usr/local/autopkg/python -m celery -A PkgBot.celery beat -s Database/schedule_db --loglevel=info`
     * RabbitMQ:  `rabbitmq-server`
     * nginx
     * To ensure the required services are always running:
