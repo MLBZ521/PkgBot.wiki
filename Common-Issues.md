@@ -16,3 +16,6 @@ This could be caused by long running tasks in Celery not acknowledging a task be
 Specifically, notice \`**succeeded in _3708.8848277970683s_**\` (aka 61.8 minutes) while the default timeout is (30 minutes as of [RabbitMQ v3.8.17](https://github.com/rabbitmq/rabbitmq-server/releases/tag/v3.8.17)).  To prevent this, increase RabbitMQ's ACK time:
   * Create a [rabbitmq.conf](https://www.rabbitmq.com/configure.html#config-file) in the proper [directory](https://www.rabbitmq.com/configure.html#config-location) for the method used to install RabbitMQ
   * Set the \`[consumer_timeout](https://www.rabbitmq.com/consumers.html#acknowledgement-timeout)\` key to a value that works for your environment
+
+You can confirm the configuration by running the following command:
+  * `rabbitmqctl eval 'application:get_env(rabbit, consumer_timeout).'`
